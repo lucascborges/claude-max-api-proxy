@@ -69,6 +69,28 @@ export function extractModel(model: string): ClaudeModel {
 }
 
 /**
+ * Extract text from a content field that may be a string or an array of content blocks.
+ * OpenAI API supports both formats; OpenClaw sends array format.
+ */
+function extractText(content: unknown): string {
+  if (typeof content === "string") {
+    return content;
+  }
+  if (Array.isArray(content)) {
+    return content
+      .map((block: Record<string, unknown>) => {
+        if (typeof block === "string") return block;
+        if (block?.type === "text" && typeof block.text === "string") return block.text;
+        if (block?.type === "tool_use" || block?.type === "tool_result") return "";
+        return "";
+      })
+      .filter(Boolean)
+      .join("\n");
+  }
+  return String(content ?? "");
+}
+
+/**
  * Convert OpenAI messages array to a single prompt string for Claude CLI
  *
  * Claude Code CLI in --print mode expects a single prompt, not a conversation.
@@ -78,20 +100,20 @@ export function messagesToPrompt(messages: OpenAIChatRequest["messages"]): strin
   const parts: string[] = [];
 
   for (const msg of messages) {
+    const text = extractText(msg.content);
+    if (!text.trim()) continue;
+
     switch (msg.role) {
       case "system":
-        // System messages become context instructions
-        parts.push(`<system>\n${msg.content}\n</system>\n`);
+        parts.push(`<system>\n${text}\n</system>\n`);
         break;
 
       case "user":
-        // User messages are the main prompt
-        parts.push(msg.content);
+        parts.push(text);
         break;
 
       case "assistant":
-        // Previous assistant responses for context
-        parts.push(`<previous_response>\n${msg.content}\n</previous_response>\n`);
+        parts.push(`<previous_response>\n${text}\n</previous_response>\n`);
         break;
     }
   }

@@ -4,8 +4,8 @@
  */
 
 export interface OpenAIChatMessage {
-  role: "system" | "user" | "assistant";
-  content: string;
+  role: "system" | "user" | "assistant" | "tool";
+  content: string | Array<{ type: string; text?: string; [key: string]: unknown }>;
 }
 
 export interface OpenAIChatRequest {
