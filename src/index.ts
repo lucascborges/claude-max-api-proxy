@@ -12,27 +12,98 @@ import { verifyClaude, verifyAuth } from "./subprocess/manager.js";
 const PROVIDER_ID = "claude-code-cli";
 const PROVIDER_LABEL = "Claude Code CLI";
 const DEFAULT_PORT = 3456;
-const DEFAULT_MODEL = "claude-code-cli/claude-sonnet-4";
+const DEFAULT_MODEL = "claude-code-cli/claude-opus-4-6";
 
 // Available models
 const AVAILABLE_MODELS = [
+  // === Claude 4.5/4.6 Family (Latest) ===
+  {
+    id: "claude-opus-4-6",
+    name: "Claude Opus 4.6",
+    snapshot: "claude-opus-4-6-20260205",
+    reasoning: true,
+  },
+  {
+    id: "claude-opus-4-5",
+    name: "Claude Opus 4.5",
+    snapshot: "claude-opus-4-5-20251101",
+    reasoning: true,
+  },
+  {
+    id: "claude-sonnet-4-5",
+    name: "Claude Sonnet 4.5",
+    snapshot: "claude-sonnet-4-5-20250929",
+    reasoning: true,
+  },
+  {
+    id: "claude-haiku-4-5",
+    name: "Claude Haiku 4.5",
+    snapshot: "claude-haiku-4-5-20251001",
+    reasoning: true,
+  },
+
+  // === Claude 4 Family ===
+  {
+    id: "claude-opus-4-1",
+    name: "Claude Opus 4.1",
+    snapshot: "claude-opus-4-1-20250805",
+    reasoning: true,
+  },
   {
     id: "claude-opus-4",
-    name: "Claude Opus 4.5",
-    alias: "opus",
+    name: "Claude Opus 4",
+    snapshot: "claude-opus-4-20250514",
     reasoning: true,
   },
   {
     id: "claude-sonnet-4",
     name: "Claude Sonnet 4",
-    alias: "sonnet",
+    snapshot: "claude-sonnet-4-20250514",
+    reasoning: true,
+  },
+
+  // === Claude 3.7 ===
+  {
+    id: "claude-3-7-sonnet",
+    name: "Claude 3.7 Sonnet",
+    snapshot: "claude-3-7-sonnet-20250219",
+    reasoning: true,
+  },
+
+  // === Claude 3.5 Family ===
+  {
+    id: "claude-3-5-sonnet-v2",
+    name: "Claude 3.5 Sonnet v2",
+    snapshot: "claude-3-5-sonnet-20241022",
     reasoning: false,
   },
   {
-    id: "claude-haiku-4",
-    name: "Claude Haiku 4",
-    alias: "haiku",
+    id: "claude-3-5-sonnet",
+    name: "Claude 3.5 Sonnet",
+    snapshot: "claude-3-5-sonnet-20240620",
     reasoning: false,
+  },
+  {
+    id: "claude-3-5-haiku",
+    name: "Claude 3.5 Haiku",
+    snapshot: "claude-3-5-haiku-20241022",
+    reasoning: false,
+  },
+
+  // === Claude 3 Family (Legacy) ===
+  {
+    id: "claude-3-opus",
+    name: "Claude 3 Opus",
+    snapshot: "claude-3-opus-20240229",
+    reasoning: false,
+    deprecated: true,
+  },
+  {
+    id: "claude-3-haiku",
+    name: "Claude 3 Haiku",
+    snapshot: "claude-3-haiku-20240307",
+    reasoning: false,
+    deprecated: true,
   },
 ];
 
